@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Källkollen – går det att lita på? (åk 4–6)</title>
+<meta name="description" content="Tolv påhittade inlägg att granska: titta på avsändare, datum och källa, och avgör om det går att lita på, om du borde kolla vidare eller om det troligen är falskt. Tränar källkritik i samhällskunskap åk 4–6. Gratis, ingen inloggning.">
+<meta name="theme-color" content="#faf7f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:title" content="Källkollen">
+<meta property="og:description" content="Går det att lita på? Granska avsändare, datum och källa – samhällskunskap åk 4–6.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</head>
+<body>
+
+<div id="startskarm">
+  <div class="sk-inner">
+    <img class="sk-ikon" src="icon-192.png" alt="" width="88" height="88">
+    <h1>Källkollen</h1>
+    <p class="sk-tagline">Ett inlägg dyker upp. Titta på avsändaren, datumet och källan – och avgör om det går att lita på.</p>
+    <div class="sk-taggar">
+      <span>Samhällskunskap</span><span>Åk 4–6</span><span>Källkritik</span>
+    </div>
+    <button class="sk-play" id="spela" aria-label="Spela Källkollen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      Spela
+    </button>
+    <p class="sk-fot">Gratis · ingen inloggning · alla inlägg är påhittade exempel · skolappar.com</p>
+    <details class="sk-laroplan">
+      <summary>Läroplanskoppling (Lgr22) och metod</summary>
+      <p><b>Samhällskunskap, åk 4–6, centralt innehåll:</b> ”Hur budskap, avsändare och syfte kan urskiljas och granskas med ett källkritiskt förhållningssätt i såväl digitala medier som i andra typer av källor som rör samhällsfrågor.”</p>
+      <p>Varje runda är ett inlägg med tre uppgifter att titta på – avsändare, datum och källa – och tre omdömen: går att lita på, kolla vidare eller troligen falsk. Barnet kan trycka på uppgifterna och få en förklaring innan det bestämmer sig. Nivå 1 har tydliga varningstecken (anonym avsändare, ingen källa, bild utan ursprung), nivå 2 har sådant som ser trovärdigt ut men inte är det (den som säljer varan testar den själv, ett gammalt inlägg som dyker upp igen, en siffra utan källa) och nivå 3 blandar in ett inlägg som faktiskt går att lita på – då gäller det att inte misstänka allt. Fyra inlägg per nivå, en stjärna per inlägg som bedömts rätt på första försöket. Metoden är de fyra källkritiska kriterierna äkthet, tid, beroende och tendens. Källa: Skolverket, Lgr22; Internetstiftelsen, Källkritik.</p>
+    </details>
+  </div>
+</div>
+
+<main id="spel" hidden>
+  <header class="hud">
+    <div class="hud-vanster">
+      <span id="kotten" aria-hidden="true"></span>
+      <span class="prickar" id="prickar" aria-label="inlägg klara"></span>
+    </div>
+    <div class="hud-hoger">
+      <span class="stjarnor" id="stjarnor" aria-label="stjärnor"></span>
+      <button class="ikon-knapp" id="hjalp" aria-label="Läs upp uppgiften igen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M15 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ikon-knapp" id="ljud" aria-label="Ljud på eller av">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="ljudikon"></svg>
+      </button>
+    </div>
+  </header>
+
+  <p class="fraga" id="fraga" aria-live="polite">Vad borde du kolla extra noga?</p>
+
+  <section class="kort" id="kort" aria-label="Inlägget du ska granska">
+    <h2 id="rubrik"></h2>
+    <p id="text"></p>
+    <div class="rader" id="rader"></div>
+  </section>
+
+  <p class="tips" id="tips" aria-live="polite"></p>
+
+  <section class="domar" id="domar" aria-label="Ditt omdöme"></section>
+</main>
+
+<div id="overlay" hidden>
+  <div class="ov-inner">
+    <div id="ov-bild"></div>
+    <h2 id="ov-titel"></h2>
+    <p id="ov-text"></p>
+    <div class="ov-knappar">
+      <button class="knapp stor" id="ov-nasta"></button>
+      <button class="knapp tyst" id="ov-om" hidden>Spela igen</button>
+    </div>
+  </div>
+</div>
+
+<script src="fall.js"></script>
+<script src="ljud/lines.js" defer></script>
+<script src="ljud/rosten.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
