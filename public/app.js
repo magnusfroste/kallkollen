@@ -276,7 +276,7 @@
   document.getElementById("hjalp").addEventListener("click", function () {
     var u = aktuell();
     if (!u) return;
-    sag(u.rubrik + ". " + u.text + " " + TIPS_START);
+    sag(TIPS_START);
     spar("hint");
   });
 
