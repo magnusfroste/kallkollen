@@ -113,8 +113,8 @@
     rita();
     fragaEl.textContent = (n === 1 ? "Vad borde du kolla extra noga?" : n === 2 ? "Vad borde du kolla extra noga?" : "Går det att lita på?");
     sag(NIVA_ROST[n] || NIVA_ROST[1]);
+    spar("round_start");
     spar("level", n);
-    spar("round_start", n);
   }
 
   function aktuell() { return S.lista[S.idx]; }
@@ -182,7 +182,6 @@
       rita();
       sag(RATT_ROST);
       S.idx++;
-      spar("round_done", Math.round((S.idx / PER_NIVA) * 100));
       visaOverlay("firar", forsta ? "Rätt!" : "Rätt till slut!", u.forklaring, S.idx >= PER_NIVA ? "Fortsätt" : "Nästa inlägg", function () {
         if (S.idx >= PER_NIVA) nivaKlar(); else nasta();
       });
@@ -198,7 +197,6 @@
         rita();
         sag(FEL_ROST);
         S.idx++;
-        spar("round_done", Math.round((S.idx / PER_NIVA) * 100));
         visaOverlay("funderar", "Rätt svar: " + domar()[u.dom], u.forklaring, S.idx >= PER_NIVA ? "Fortsätt" : "Nästa inlägg", function () {
           if (S.idx >= PER_NIVA) nivaKlar(); else nasta();
         });
@@ -219,6 +217,7 @@
   }
 
   function nivaKlar() {
+    spar("round_done", Math.round((S.nivaStjarnor / PER_NIVA) * 100));
     if (S.niva < ANTAL_NIVAER) {
       visaOverlay("firar", "Nivå " + S.niva + " klar!", S.nivaStjarnor + " av " + PER_NIVA + " stjärnor. Nu blir det svårare.", "Nästa nivå", function () {
         startaNiva(S.niva + 1);
@@ -230,7 +229,6 @@
         S.fro = (Date.now() % 100000) + 1; S.stjarnor = 0; startaNiva(1);
       });
       sag(SLUT_ROST);
-      spar("round_done", 100);
     }
   }
 
