@@ -116,5 +116,6 @@ window.__ROST = {
  "Avsändaren säljer drycken. Det finns pengar i att du tror på den.": "260c4fd268",
  "”en läkare”": "b589052bb0",
  "Läkaren har inget namn och ingen studie visas. Ett påstående om botemedel kräver en källa som går att läsa.": "533d8524a1",
- "Här finns både beroende och tendens: den som säljer drycken säger att den botar, och ingen källa visas. Inget man äter eller dricker botar alla förkylningar – sådana löften är ett tecken på att något inte stämmer.": "c45dd2d357"
+ "Här finns både beroende och tendens: den som säljer drycken säger att den botar, och ingen källa visas. Inget man äter eller dricker botar alla förkylningar – sådana löften är ett tecken på att något inte stämmer.": "c45dd2d357",
+ "Precis!": "22d4d4b8ec"
 };
