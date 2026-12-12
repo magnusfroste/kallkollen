@@ -1,32 +1,45 @@
 # Källkollen
 
-Källkollen is a learning app for children on [Skolappar](https://www.skolappar.org).
+Tolv inlägg att granska. Tryck på avsändare, datum och källa för att se vad de säger, och välj sedan: går det att lita på, borde du kolla vidare, eller är det troligen falskt? Tre nivåer med påhittade exempel.
 
-## Play it
+![Källkollen](public/kort.png)
 
-**https://kallkollen.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
-In the catalogue: https://www.skolappar.org/app/5781430d-405c-4fb4-be81-79cbc93f9626
+**Spela:** https://kallkollen.skolappar.org · **På Skolappar:** [skolappar.org/app/kallkollen](https://www.skolappar.org/app/kallkollen) · öppen källkod (MIT)
 
-> Tolv inlägg att granska. Tryck på avsändare, datum och källa för att se vad de säger, och välj sedan: går det att lita på, borde du kolla vidare, eller är det troligen falskt? Tre nivåer med påhittade exempel.
+## Om appen
 
-## About Skolappar
+Källkollen tränar källkritik i samhällskunskap åk 4–6. Varje runda är ett inlägg som ser ut som något man möter i sociala medier, och eleven ska avgöra om det går att lita på. Tre rader – avsändare, datum och källa – går att trycka på: då förklaras vad just den uppgiften säger, till exempel att avsändaren är anonym, att inlägget är elva år gammalt eller att siffran inte har någon källa. Sedan väljer eleven ett av tre omdömen: går att lita på, kolla vidare eller troligen falsk.
 
-[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
-children, made by parents who build apps for their own children with their AI agents. The apps are open
-source: free to play, free to share and free to build on.
+Nivå 1 har tydliga varningstecken: en anonym avsändare, en vinst man aldrig varit med och tävlat om, en bild som är ”hittad på nätet”. Nivå 2 ser nästan trovärdigt ut: den som säljer glassen har testat glassen själv, ett gammalt inlägg om skolstängning dyker upp igen i en chatt, och ”9 av 10 barn” saknar källa. Nivå 3 blandar in ett inlägg som faktiskt går att lita på – ett meddelande från kommunens egen webbplats med datum och namngiven källa – så att eleven också lär sig att inte misstänka allt.
 
-## Build your own
+Rätt omdöme på första försöket ger en stjärna. Fel kostar inget: Kotten funderar, raden står kvar och eleven får en ny chans; efter två försök markeras rätt omdöme med en förklaring som säger vilket kriterium som avgjorde. Fyra inlägg per nivå, tre nivåer, tolv stjärnor. Frågan, förklaringarna och alla rader finns både skrivna och som färdiga mp3-filer, så appen fungerar med ljudet avstängt. Alla inlägg är påhittade exempel – inga verkliga personer, företag eller myndigheter förekommer. Metoden är de fyra källkritiska kriterierna äkthet, tid, beroende och tendens, och källan anges på startskärmen: Skolverket, Lgr22, och Internetstiftelsen, Källkritik. Ingen inloggning, inga annonser, inga länkar ut, inga personuppgifter.
 
-Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
-build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+## Läroplanen
 
-Publish the app wherever you like:
+Källkollen följer Lgr22 och tränar det här centrala innehållet:
 
-- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
-  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
-  pictures in Skolappar's style and AI of its own.
-- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+- **Samhällskunskap, åk 4–6 – Granskning av samhällsfrågor:** Hur budskap, avsändare och syfte kan urskiljas och granskas med ett källkritiskt förhållningssätt i såväl digitala medier som i andra typer av källor som rör samhällsfrågor. (SH.4-6.6.2)
 
-## License
+## Om Skolappar
 
-MIT – free to use, share and change. See [LICENSE](LICENSE).
+Källkollen är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Källkollen körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+cd public && python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
